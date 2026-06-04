@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto — Velox Motors</title>
+  <link rel="stylesheet" href="velox.css"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo-area">
+      <span class="logo-sigla">VM</span>
+      <div class="logo-sep"></div>
+      <div class="logo-sub">
+        <span>Agencia Automotriz</span>
+        <span>Velox Motors</span>
+      </div>
+    </div>
+    <span class="header-tagline">Excelencia en cada kilómetro</span>
+  </header>
+
+  <nav class="navbar">
+    <a href="sedanes.html" class="nav-item"><span class="nav-icon">🚗</span> Sedanes</a>
+    <a href="suvs.html"    class="nav-item"><span class="nav-icon">🚙</span> SUVs</a>
+    <a href="deportivos.html" class="nav-item"><span class="nav-icon">🏁</span> Deportivos</a>
+    <a href="electricos.html" class="nav-item"><span class="nav-icon">⚡</span> Eléctricos</a>
+  </nav>
+
+  <section class="form-section">
+    <p class="form-eyebrow">Contacto directo</p>
+    <h2>Hablemos de <span>tu próximo auto</span></h2>
+
+    <div class="formulario">
+
+      <input type="text"  id="nombre"   placeholder="Nombre completo"/>
+      <input type="email" id="correo"   placeholder="Correo electrónico"/>
+      <input type="tel"   id="telefono" placeholder="Teléfono"/>
+      <input type="text"  id="auto"     placeholder="Auto de interés o auto a vender"/>
+
+      <select id="operacion">
+        <option value="">¿Qué deseas hacer?</option>
+        <option value="comprar">Comprar un auto</option>
+        <option value="vender">Vender mi auto</option>
+      </select>
+
+      <textarea id="mensaje" placeholder="Cuéntanos más sobre lo que buscas..." rows="4"></textarea>
+
+      <button onclick="enviarFormulario()">Enviar solicitud</button>
+
+      <p id="confirmacion" class="confirmacion"></p>
+
+      <a href="index.html" class="volver">Volver al inicio</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">VELOX MOTORS</span>
+    <div class="footer-sep"></div>
+    <span class="footer-copy">© 2024 Velox Motors</span>
+  </footer>
+
+  <script>
+    function enviarFormulario() {
+      var nombre    = document.getElementById('nombre').value.trim();
+      var correo    = document.getElementById('correo').value.trim();
+      var operacion = document.getElementById('operacion').value;
+      var msg       = document.getElementById('confirmacion');
+
+      if (!nombre || !correo || !operacion) {
+        msg.style.color = '#c9a84c';
+        msg.textContent = 'Por favor completa tu nombre, correo y tipo de operación.';
+        return;
+      }
+
+      msg.style.color = '#7fba6e';
+      msg.textContent = 'Gracias, ' + nombre + '. Nos pondremos en contacto contigo pronto.';
+
+      ['nombre','correo','telefono','auto','operacion','mensaje'].forEach(function(id) {
+        document.getElementById(id).value = '';
+      });
+    }
+  </script>
+
+</body>
+</html>
